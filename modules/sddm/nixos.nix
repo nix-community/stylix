@@ -14,6 +14,15 @@ let
   isBreeze = sddm.enable && sddm.theme == "breeze";
 in
 mkTarget {
+  # Collects theme.conf.user keys from the color and image blocks, so either
+  # can be disabled without losing the other.
+  options.breezeThemeConfig = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
+    default = { };
+    internal = true;
+    description = "Contents of the Breeze theme's theme.conf.user.";
+  };
+
   config = [
     ({ cursor }: {
       environment.systemPackages = lib.mkIf sddm.enable [ cursor.package ];
@@ -46,16 +55,28 @@ mkTarget {
           )
         );
       };
+
+      # Shown behind the wallpaper, or on its own when there is none.
+      stylix.targets.sddm.breezeThemeConfig.General = {
+        type = lib.mkDefault "color";
+        color = colors.withHashtag.base00;
+      };
     })
     ({ image }: {
+      stylix.targets.sddm.breezeThemeConfig.General = {
+        type = "image";
+        background = toString image;
+      };
+    })
+    ({ cfg }: {
       # theme.conf.user overrides theme.conf from the same directory.
-      environment.systemPackages = lib.mkIf isBreeze [
-        (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
-          [General]
-          type=image
-          background=${image}
-        '')
-      ];
+      environment.systemPackages =
+        lib.mkIf (isBreeze && cfg.breezeThemeConfig != { })
+          [
+            (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" (
+              lib.generators.toINI { } cfg.breezeThemeConfig
+            ))
+          ];
     })
   ];
 }
