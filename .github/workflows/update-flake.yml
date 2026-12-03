@@ -16,7 +16,7 @@ jobs:
     if: vars.APP_CLIENT_ID
     strategy:
       matrix:
-        branch: [master, release-26.05]
+        branch: [master, release-26.11]
     steps:
       - id: generate-token
         uses: actions/create-github-app-token@v3
