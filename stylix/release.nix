@@ -2,7 +2,7 @@
   options.stylix = {
     release = lib.mkOption {
       description = "The version of NixOS that Stylix is built to support";
-      default = "26.11";
+      default = "27.05";
       internal = true;
       readOnly = true;
     };

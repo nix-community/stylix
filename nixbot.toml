@@ -1,2 +1,2 @@
 attribute = "ci.nixbot"
-build_branches = ["release-26.05"]
+build_branches = ["release-26.11"]
