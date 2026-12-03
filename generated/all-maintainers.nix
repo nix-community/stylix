@@ -208,6 +208,15 @@
     matrix = "@ontake:matrix.ontake.dev";
     name = "Louis Dalibard";
   };
+  marcolongol = {
+    email = "lucas@marcolongo.dev";
+    github = "marcolongol";
+    githubId = 30191364;
+    keys = [
+      { fingerprint = "1818 334C EAC3 5348 ED5E  30F5 DD40 CEDB 2EEA D4A4"; }
+    ];
+    name = "Lucas Marcolongo";
+  };
   mateusauler = {
     email = "mateus@auler.dev";
     github = "mateusauler";
