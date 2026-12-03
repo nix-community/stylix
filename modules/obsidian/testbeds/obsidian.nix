@@ -7,7 +7,7 @@ in
     pkg: builtins.elem (lib.getName pkg) [ "obsidian" ];
 
   stylix.testbed.ui.application = {
-    name = "obsidian";
+    name = "md.obsidian.Obsidian";
     inherit package;
   };
 
