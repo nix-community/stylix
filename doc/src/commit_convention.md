@@ -60,14 +60,6 @@ The following examples should demonstrate everything:
 - [`wayfire: mixup between wayfire and wf-shell settings`](
   https://github.com/nix-community/stylix/commit/0150050d6eed373b04fd85e08bd2ae7b5cc8d3b2)
 
-<!--
-TODO: Remove this note after 26.05, giving this convention one year of
-      establishment.
--->
-> [!NOTE]
-> `«SUBSYSTEM»` nesting is a recent convention. Consequently, examples are
-> scarce.
-
 ## Maintainer Notice
 
 When merging, add the PR ID in the commit header as `«SUBSYSTEM»: «SUMMARY»
