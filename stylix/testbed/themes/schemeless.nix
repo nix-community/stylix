@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  images = pkgs.callPackages ../images.nix { };
+  images = pkgs.callPackages ../images { };
 in
 {
   stylix = {
