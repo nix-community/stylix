@@ -1,6 +1,6 @@
 { pkgs, config, ... }:
 let
-  images = pkgs.callPackages ../images.nix { };
+  images = pkgs.callPackages ../images { };
   inherit (config.stylix.inputs) tinted-schemes;
 in
 {
