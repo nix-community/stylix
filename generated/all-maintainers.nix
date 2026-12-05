@@ -157,6 +157,12 @@
     githubId = 54070204;
     name = "0x5a4";
   };
+  fisuri = {
+    email = "fisuri@murena.io";
+    github = "fisuri";
+    githubId = 37468176;
+    name = "Yaroslav Malykh";
+  };
   gideonwolfe = {
     email = "wolfegideon@gmail.com";
     github = "gideonwolfe";
