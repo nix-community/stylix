@@ -76,6 +76,15 @@
       { fingerprint = "36BC 916D DD4E B1EE EE82  4BBF DC95 900F 6DA7 9992"; }
     ];
   };
+  marcolongol = {
+    email = "lucas@marcolongo.dev";
+    name = "Lucas Marcolongo";
+    github = "marcolongol";
+    githubId = 30191364;
+    keys = [
+      { fingerprint = "1818 334C EAC3 5348 ED5E  30F5 DD40 CEDB 2EEA D4A4"; }
+    ];
+  };
   michaelgoldenn = {
     email = "Michael.Golden0278@gmail.com";
     name = "Michael Golden";
