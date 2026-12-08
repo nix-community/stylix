@@ -1,16 +1,16 @@
 { fetchurl, runCommandLocal }: {
   dark = fetchurl {
     name = "mountains.jpg";
-    url = "https://unsplash.com/photos/ZqLeQDjY6fY/download?ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzE2MzY1NDY4fA&force=true";
-    hash = "sha256-Dm/0nKiTFOzNtSiARnVg7zM0J1o+EuIdUQ3OAuasM58=";
+    url = "https://cdn.sanity.io/images/hytow8kc/production/671e63e6b2035bd115bb0e6ab9420d9cc46e8324-3374x2000.jpg";
+    hash = "sha256-qFZwKX9nlcFQ/y5nl1i3sq2BSYaCTjr8OIefjGDElFI=";
   };
 
   light =
     let
       image = fetchurl {
         name = "three-bicycles.jpg";
-        url = "https://unsplash.com/photos/hwLAI5lRhdM/download?ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzE2MzYxNDcwfA&force=true";
-        hash = "sha256-S0MumuBGJulUekoGI2oZfUa/50Jw0ZzkqDDu1nRkFUA=";
+        url = "https://images.squarespace-cdn.com/content/v1/5ca087dfb10f255e7c559756/1554038552608-3PAW8R656REYWH8PTY5M/image-asset.jpeg";
+        hash = "sha256-VK5JZBpAZlQ5URirEyoTcRV3CQ2dTxsLo02VU6xmjpg=";
       };
 
       # Create a path containing a space to test that `stylix.image` is
