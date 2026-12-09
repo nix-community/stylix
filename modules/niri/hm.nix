@@ -5,6 +5,8 @@ mkTarget {
       {
         wayland.windowManager.niri.settings = {
           layout = {
+            background-color = base00;
+
             border = {
               active-color = base0D;
               inactive-color = base03;
