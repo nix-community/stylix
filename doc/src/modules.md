@@ -186,7 +186,7 @@ and should be avoided.
   `#RRGGBB`) to `0xRRGGBB`.
 
 - `config.lib.stylix.mkOpacityHexColor`: Converts a hex `color` and `opacity`
-  (0–1) to `0xRRGGBBAA`.
+  (0–1) to `0xAARRGGBB`.
 
 ## How to apply other things
 
