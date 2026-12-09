@@ -19,7 +19,9 @@ mkTarget {
         let
           rgb = color: "rgb(${color})";
           rgba = color: alpha: "rgba(${color}${alpha})";
-          colorSettings = {
+        in
+        {
+          config = {
             decoration.shadow.color = rgba colors.base00 "99";
 
             general = {
@@ -40,11 +42,7 @@ mkTarget {
             };
             misc.background_color = rgb colors.base00;
           };
-        in
-        if config.wayland.windowManager.hyprland.configType == "hyprlang" then
-          colorSettings
-        else
-          { config = colorSettings; };
+        };
     })
     (
       { cfg }:
@@ -52,11 +50,9 @@ mkTarget {
         {
           services.hyprpaper.enable = true;
           stylix.targets.hyprpaper.enable = true;
-          wayland.windowManager.hyprland.settings =
-            if config.wayland.windowManager.hyprland.configType == "hyprlang" then
-              { misc.disable_hyprland_logo = true; }
-            else
-              { config.misc.disable_hyprland_logo = true; };
+          wayland.windowManager.hyprland.settings = {
+            config.misc.disable_hyprland_logo = true;
+          };
         }
     )
   ];
