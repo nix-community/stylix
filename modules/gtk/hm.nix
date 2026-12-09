@@ -15,7 +15,7 @@ mkTarget {
       type = lib.types.lines;
       default = "";
       example = ''
-        // Remove rounded corners
+        /* Remove rounded corners */
         window.background { border-radius: 0; }
       '';
     };
@@ -32,6 +32,7 @@ mkTarget {
       # programs.dconf.enable = true; required in system config
       gtk.enable = true;
     }
+    ({ cursor }: { home.pointerCursor.gtk.enable = true; })
     ({ fonts }: {
       gtk.font = {
         inherit (fonts.sansSerif) package name;

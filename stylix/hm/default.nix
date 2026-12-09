@@ -12,6 +12,7 @@ in
     ./cursor.nix
     ./icons.nix
     ./palette.nix
+    ./removed-modules.nix
     ../colors.nix
     ../cursor.nix
     ../fonts.nix
@@ -30,7 +31,7 @@ in
       (
         config.stylix.enable
         && config.stylix.enableReleaseChecks
-        && (config.stylix.release != config.home.version.release)
+        && config.stylix.release != config.home.version.release
       )
       [
         ''
