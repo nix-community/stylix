@@ -33,11 +33,10 @@ mkTarget {
           name:
           lib.mkMerge [
             (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin || config.xdg.enable) {
-              xdg.configFile."${name}/themes/stylix.theme.css".text =
-                cfg.themeBody + cfg.extraCss;
+              xdg.configFile."${name}/themes/stylix.css".text = cfg.themeBody + cfg.extraCss;
             })
             (lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin && !config.xdg.enable) {
-              home.file."Library/Application Support/${name}/themes/stylix.theme.css".text =
+              home.file."Library/Application Support/${name}/themes/stylix.css".text =
                 cfg.themeBody + cfg.extraCss;
             })
           ];
@@ -53,7 +52,7 @@ mkTarget {
                 writePath "Equicord"
               ))
               (lib.mkIf nixcord.equibop.enable (writePath "equibop"))
-              { programs.nixcord.config.enabledThemes = [ "stylix.theme.css" ]; }
+              { programs.nixcord.config.enabledThemes = [ "stylix.css" ]; }
             ]
           )
         )
