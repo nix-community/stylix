@@ -1,5 +1,25 @@
-{ lib, pkgs }: {
-  mkCommand =
+{
+  mkTarget,
+  autoEnable,
+  autoEnableExpr,
+  setCommand,
+}:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
+mkTarget {
+  humanName = "X11 wallpaper (via feh)";
+  enablePath = [
+    "wallpaper"
+    "enable"
+  ];
+  autoEnable = config.stylix.targets.x11.enable && autoEnable;
+  autoEnableExpr = "config.stylix.targets.x11.enable && (${autoEnableExpr})";
+
+  config =
     { image, imageScalingMode }:
     let
       bg-arg =
@@ -15,9 +35,9 @@
         else
           "--bg-max";
     in
-    "${lib.getExe pkgs.feh} --no-fehbg ${bg-arg} ${image}";
+    setCommand "${lib.getExe pkgs.feh} --no-fehbg ${bg-arg} ${image}";
 
-  renamedOptions = [
+  imports = [
     (lib.mkRenamedOptionModuleWith {
       from = [
         "stylix"

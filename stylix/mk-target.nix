@@ -99,9 +99,13 @@
       automatically by `mkEnableTargetWith` and depends on `autoEnable` and
       whether an `autoEnableExpr` is used.
 
+    `enablePath` (List of strings)
+    : Path to the enable option within the target. Defaults to `[ "enable" ]`.
+      Use a separate path for a feature that can be enabled independently.
+
     `humanName` (String)
     : The descriptive target name passed to the lib.mkEnableOption function
-      when generating the `stylix.targets.${name}.enable` option.
+      when generating the target's enable option.
 
     `imports` (List)
     : The `imports` option forwarded to the Nixpkgs module system.
@@ -162,6 +166,7 @@ in
   autoWrapEnableExpr ? null,
   config ? [ ],
   enableExample ? null,
+  enablePath ? [ "enable" ],
   humanName ? humanName',
   imports ? [ ],
   name ? name',
@@ -309,7 +314,7 @@ let
           options.stylix.targets.${name} = callModule false option;
         }) normalizedOptions;
 
-      options.stylix.targets.${name}.enable =
+      options.stylix.targets.${name} =
         let
           enableArgs = {
             name = humanName;
@@ -321,9 +326,9 @@ let
           }
           // lib.optionalAttrs (args ? enableExample) { example = enableExample; };
         in
-        config.lib.stylix.mkEnableTargetWith enableArgs;
+        lib.setAttrByPath enablePath (config.lib.stylix.mkEnableTargetWith enableArgs);
 
-      config = lib.mkIf (config.stylix.enable && cfg.enable) (
+      config = lib.mkIf (config.stylix.enable && lib.getAttrFromPath enablePath cfg) (
         lib.mkMerge (map (callModule true) normalizedConfig)
       );
     };

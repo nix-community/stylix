@@ -7,5 +7,6 @@
     ./public-and-dev-version-consistency.nix
     ./subsystem-maintainers.nix
     ./treefmt.nix
+    ./x11-wallpaper.nix
   ];
 }
