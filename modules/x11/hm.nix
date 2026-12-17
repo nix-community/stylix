@@ -1,4 +1,9 @@
-{ mkTarget, lib, ... }:
+{
+  mkTarget,
+  lib,
+  config,
+  ...
+}:
 mkTarget {
   imports = [
     (lib.mkRenamedOptionModuleWith {
@@ -13,6 +18,25 @@ mkTarget {
         "targets"
         "x11"
       ];
+    })
+    (import ./wallpaper.nix {
+      inherit mkTarget;
+      autoEnable =
+        with config.xsession.windowManager;
+        bspwm.enable
+        || herbstluftwm.enable
+        || i3.enable
+        || spectrwm.enable
+        || xmonad.enable;
+      autoEnableExpr = ''
+        with config.xsession.windowManager;
+        bspwm.enable
+        || herbstluftwm.enable
+        || i3.enable
+        || spectrwm.enable
+        || xmonad.enable
+      '';
+      setCommand = command: { xsession.initExtra = command; };
     })
   ];
 
