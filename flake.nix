@@ -75,6 +75,11 @@
       flake = false;
     };
 
+    tinted-sublime-text = {
+      url = "github:tinted-theming/tinted-sublime-text";
+      flake = false;
+    };
+
     tinted-tmux = {
       url = "github:tinted-theming/tinted-tmux";
       flake = false;
