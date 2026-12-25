@@ -2,22 +2,22 @@
 mkTarget {
   config = [
     ({ colors }: {
-      xdg.configFile."strata/themes/stylix-0.toml".text = ''
+      xdg.configFile."strata/themes/stylix-0.toml".text = with colors.withHashtag; ''
         name = "stylix"
-        background = "${colors.withHashtag.base00}"
-        surface = "${colors.withHashtag.base01}"
-        text = "${colors.withHashtag.base05}"
-        accent = "${colors.withHashtag.base0D}"
-        danger = "${colors.withHashtag.base08}"
-        muted = "${colors.withHashtag.base02}"
-        highlight = "${colors.withHashtag.base02}"
-        border = "${colors.withHashtag.base03}"
-        dim_text = "${colors.withHashtag.base04}"
-        syntax_keyword = "${colors.withHashtag.base0E}"
-        syntax_string = "${colors.withHashtag.base0B}"
-        syntax_constant = "${colors.withHashtag.base09}"
-        syntax_type = "${colors.withHashtag.base0A}"
-        syntax_preprocessor = "${colors.withHashtag.base0C}"
+        background = "${base00}"
+        surface = "${base01}"
+        text = "${base05}"
+        accent = "${base0D}"
+        danger = "${base08}"
+        muted = "${base02}"
+        highlight = "${base02}"
+        border = "${base03}"
+        dim_text = "${base04}"
+        syntax_keyword = "${base0E}"
+        syntax_string = "${base0B}"
+        syntax_constant = "${base09}"
+        syntax_type = "${base0A}"
+        syntax_preprocessor = "${base0C}"
       '';
     })
   ];
