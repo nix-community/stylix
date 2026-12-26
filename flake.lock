@@ -195,6 +195,7 @@
         "systems": "systems",
         "tinted-kitty": "tinted-kitty",
         "tinted-schemes": "tinted-schemes",
+        "tinted-sublime-text": "tinted-sublime-text",
         "tinted-tmux": "tinted-tmux",
         "tinted-zed": "tinted-zed"
       }
@@ -243,6 +244,22 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "schemes",
+        "type": "github"
+      }
+    },
+    "tinted-sublime-text": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795930072,
+        "narHash": "sha256-ik1d1+Hu5byr1spX//lR/cumVpIeXpO1Ak7l9U0SeSU=",
+        "owner": "tinted-theming",
+        "repo": "tinted-sublime-text",
+        "rev": "ef377efe5867467d21ecb76f58b38ca9ea8e9f3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tinted-theming",
+        "repo": "tinted-sublime-text",
         "type": "github"
       }
     },
