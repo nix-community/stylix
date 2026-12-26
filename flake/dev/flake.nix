@@ -138,12 +138,12 @@
       };
     };
 
-    dankMaterialShell = {
-      url = "github:AvengeMedia/DankMaterialShell";
+    dux-shell = {
+      url = "github:duxlabs-dev/dux-shell";
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
         flake-compat.follows = "flake-compat";
-        dux-qt-base.inputs.nixpkgs.follows = "dev-nixpkgs";
+        dux-qt-runtime.inputs.nixpkgs.follows = "dev-nixpkgs";
       };
     };
 
