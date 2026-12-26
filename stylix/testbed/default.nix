@@ -39,8 +39,8 @@ let
                 inputs.dank-calendar.homeModules.default
               ];
 
-              dank-material-shell.home-manager.sharedModules = [
-                inputs.dankMaterialShell.homeModules.dank-material-shell
+              dux-shell.home-manager.sharedModules = [
+                inputs.dux-shell.homeModules.dank-material-shell
               ];
 
               nixvim-integrated = inputs.nixvim.nixosModules.nixvim;

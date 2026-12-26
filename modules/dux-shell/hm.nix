@@ -53,7 +53,7 @@ mkTarget {
               info = base0C;
             };
           in
-          pkgs.writeText "dankMaterialShell-stylix-color-theme.json" (
+          pkgs.writeText "dux-shell-stylix-color-theme.json" (
             builtins.toJSON {
               dark = theme;
               light = theme;
