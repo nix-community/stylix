@@ -66,3 +66,8 @@ to properly apply its theme.
 Information on how to contribute can be found on the
 [Stylix Documentation](https://nix-community.github.io/stylix)
 under the "Contributing" section.
+
+## License
+
+Stylix is licensed under the
+[MIT license](https://github.com/nix-community/stylix/blob/master/LICENSE).
