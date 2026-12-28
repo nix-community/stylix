@@ -43,6 +43,8 @@ mkTarget {
               cp "$themePath" "$out/share/vscode/extensions/$vscodeExtUniqueId/themes/stylix.json"
             ''
         );
+
+        userSettings."workbench.colorTheme" = "Stylix";
       });
     })
     ({ cfg, fonts }: {
