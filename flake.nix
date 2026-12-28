@@ -53,7 +53,7 @@
     gnome-shell = {
       # Lock the gnome-shell input to minimize breaking changes and
       # patching.
-      url = "gitlab:GNOME/gnome-shell/50.1?host=gitlab.gnome.org";
+      url = "gitlab:GNOME/gnome-shell/51.2?host=gitlab.gnome.org";
       flake = false;
     };
 
