@@ -6,6 +6,22 @@
   ...
 }:
 mkTarget {
+  imports = [
+    (lib.mkRenamedOptionModuleWith {
+      from = [
+        "stylix"
+        "targets"
+        "dank-material-shell"
+      ];
+      sinceRelease = 2705;
+      to = [
+        "stylix"
+        "targets"
+        "dux-shell"
+      ];
+    })
+  ];
+
   config = lib.optionals (options.programs ? dank-material-shell) [
     ({ fonts }: {
       programs.dank-material-shell.settings = {
