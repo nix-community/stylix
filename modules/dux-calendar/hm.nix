@@ -6,6 +6,22 @@
   ...
 }:
 mkTarget {
+  imports = [
+    (lib.mkRenamedOptionModuleWith {
+      from = [
+        "stylix"
+        "targets"
+        "dank-calendar"
+      ];
+      sinceRelease = 2705;
+      to = [
+        "stylix"
+        "targets"
+        "dux-calendar"
+      ];
+    })
+  ];
+
   config = lib.optionals (options.programs ? dank-calendar) [
     ({ colors }: {
       programs.dank-calendar.settings = {
@@ -34,7 +50,7 @@ mkTarget {
               info = base0C;
             };
           in
-          pkgs.writeText "dank-calendar-stylix-color-theme.json" (
+          pkgs.writeText "dux-calendar-stylix-color-theme.json" (
             builtins.toJSON {
               dark = theme;
               light = theme;

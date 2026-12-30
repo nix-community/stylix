@@ -35,8 +35,8 @@ let
             {
               inherit (inputs.spicetify-nix.nixosModules) spicetify;
 
-              dank-calendar.home-manager.sharedModules = [
-                inputs.dank-calendar.homeModules.default
+              dux-calendar.home-manager.sharedModules = [
+                inputs.dux-calendar.homeModules.default
               ];
 
               dux-shell.home-manager.sharedModules = [

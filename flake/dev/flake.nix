@@ -130,11 +130,11 @@
     dev-systems.url = "github:nix-systems/default";
 
     # keep-sorted start block=yes newline_separated=yes
-    dank-calendar = {
-      url = "github:AvengeMedia/dankcalendar";
+    dux-calendar = {
+      url = "github:duxlabs-dev/dux-calendar";
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
-        dux-qt-base.inputs.nixpkgs.follows = "dev-nixpkgs";
+        dux-qt-runtime.inputs.nixpkgs.follows = "dev-nixpkgs";
       };
     };
 

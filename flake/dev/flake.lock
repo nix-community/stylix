@@ -1,35 +1,13 @@
 {
   "nodes": {
-    "dank-calendar": {
-      "inputs": {
-        "dank-qml-common": "dank-qml-common",
-        "dux-qt-base": "dux-qt-base",
-        "nixpkgs": [
-          "dev-nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796323497,
-        "narHash": "sha256-gNVVfuiScr7wrdzKFyXKhMFkuWLVUEaRQ2PIE2C8T+o=",
-        "owner": "AvengeMedia",
-        "repo": "dankcalendar",
-        "rev": "88c75b4b1811e9d19f34f2e3b8d643332344731d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "AvengeMedia",
-        "repo": "dankcalendar",
-        "type": "github"
-      }
-    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
-        "lastModified": 1796317234,
-        "narHash": "sha256-Leql6NwwbWNy1bXOtsNTiUS1qrtZKDxi9njWsqGejHg=",
+        "lastModified": 1798537672,
+        "narHash": "sha256-3uy9kpTv9tZMyziHnnTmjm8pfJVt3uGEVhS9Yeqwg4g=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "f87f159f4ab32bf4ed24a75a77e1d822834094f2",
+        "rev": "ea26fe53eb3ab0d1ceb3b72c9bc12fe4b528cacc",
         "type": "github"
       },
       "original": {
@@ -105,27 +83,49 @@
         "type": "github"
       }
     },
-    "dux-qt-base": {
+    "dux-calendar": {
+      "inputs": {
+        "dank-qml-common": "dank-qml-common",
+        "dux-qt-runtime": "dux-qt-runtime",
+        "nixpkgs": [
+          "dev-nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798599593,
+        "narHash": "sha256-AiIcXbNIjb6fpEDRq1bAhQHfSuLgttvFaBvDdhUuGhE=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-calendar",
+        "rev": "d1ae2473824fee33e615c10036fbe6f56433eac2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-calendar",
+        "type": "github"
+      }
+    },
+    "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
           "dev-nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796012303,
-        "narHash": "sha256-Qw9Bq2wvHm9avPg/DOFlAi5w12wpe0rfq6307LZf72k=",
+        "lastModified": 1798591675,
+        "narHash": "sha256-AEsh801KLoJNgz1kHNE1107Luw0hVWtvSa66/la6k1g=",
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
-        "rev": "f6514dfab2bdeb4d71e53f70431af3f55288e9de",
+        "repo": "dux-qt-runtime",
+        "rev": "46e7e9d27ab3d12aef480b71084545b0ed2d98d2",
         "type": "github"
       },
       "original": {
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
+        "repo": "dux-qt-runtime",
         "type": "github"
       }
     },
-    "dux-qt-runtime": {
+    "dux-qt-runtime_2": {
       "inputs": {
         "nixpkgs": [
           "dev-nixpkgs"
@@ -148,7 +148,7 @@
     "dux-shell": {
       "inputs": {
         "dank-qml-common": "dank-qml-common_2",
-        "dux-qt-runtime": "dux-qt-runtime",
+        "dux-qt-runtime": "dux-qt-runtime_2",
         "flake-compat": [
           "flake-compat"
         ],
@@ -342,10 +342,10 @@
     },
     "root": {
       "inputs": {
-        "dank-calendar": "dank-calendar",
         "dev-flake-parts": "dev-flake-parts",
         "dev-nixpkgs": "dev-nixpkgs",
         "dev-systems": "dev-systems",
+        "dux-calendar": "dux-calendar",
         "dux-shell": "dux-shell",
         "flake-compat": "flake-compat",
         "git-hooks": "git-hooks",
