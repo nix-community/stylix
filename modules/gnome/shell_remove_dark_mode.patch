@@ -18,14 +18,12 @@ index 62847a1ea..ef793752e 100644
          this._doNotDisturb = new DoNotDisturb.Indicator();
          this._backlight = new BacklightStatus.Indicator();
          this._powerProfiles = new PowerProfileStatus.Indicator();
-@@ -350,7 +348,6 @@ class QuickSettings extends PanelMenu.Button {
+@@ -350,5 +348,4 @@ class QuickSettings extends PanelMenu.Button {
          this._indicators.add_child(this._nightLight);
          if (this._network)
              this._indicators.add_child(this._network);
 -        this._indicators.add_child(this._darkMode);
          this._indicators.add_child(this._doNotDisturb);
-         this._indicators.add_child(this._backlight);
-         this._indicators.add_child(this._powerProfiles);
 @@ -383,7 +380,6 @@ class QuickSettings extends PanelMenu.Button {
              this._addItemsBefore(this._bluetooth.quickSettingsItems, sibling);
          this._addItemsBefore(this._powerProfiles.quickSettingsItems, sibling);

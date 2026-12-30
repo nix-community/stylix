@@ -6,6 +6,22 @@
   ...
 }:
 mkTarget {
+  imports = [
+    (lib.mkRenamedOptionModuleWith {
+      from = [
+        "stylix"
+        "targets"
+        "dank-material-shell"
+      ];
+      sinceRelease = 2705;
+      to = [
+        "stylix"
+        "targets"
+        "dux-shell"
+      ];
+    })
+  ];
+
   config = lib.optionals (options.programs ? dank-material-shell) [
     ({ fonts }: {
       programs.dank-material-shell.settings = {
@@ -53,7 +69,7 @@ mkTarget {
               info = base0C;
             };
           in
-          pkgs.writeText "dankMaterialShell-stylix-color-theme.json" (
+          pkgs.writeText "dux-shell-stylix-color-theme.json" (
             builtins.toJSON {
               dark = theme;
               light = theme;
