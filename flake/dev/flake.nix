@@ -120,7 +120,7 @@
   #
   #       [1]: https://github.com/NixOS/nix/blob/d4f67fd46dfe2bc950bdfa14273f87b8a4c32e47/doc/manual/source/release-notes/rl-2.26.md?plain=1#L3-L11
   inputs = {
-    deduplicate-dank-qml-common = {
+    deduplicate-dux-qml-common = {
       url = "github:duxlabs-dev/dux-qml-common";
       flake = false;
     };
@@ -144,7 +144,7 @@
       url = "github:duxlabs-dev/dux-calendar";
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
-        dank-qml-common.follows = "deduplicate-dank-qml-common";
+        dank-qml-common.follows = "deduplicate-dux-qml-common";
         dux-qt-runtime.follows = "deduplicate-dux-qt-runtime";
       };
     };
@@ -154,7 +154,7 @@
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
         flake-compat.follows = "flake-compat";
-        dank-qml-common.follows = "deduplicate-dank-qml-common";
+        dank-qml-common.follows = "deduplicate-dux-qml-common";
         dux-qt-runtime.follows = "deduplicate-dux-qt-runtime";
       };
     };

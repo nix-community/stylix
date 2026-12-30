@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "deduplicate-dank-qml-common": {
+    "deduplicate-dux-qml-common": {
       "flake": false,
       "locked": {
         "lastModified": 1798537672,
@@ -90,7 +90,7 @@
     "dux-calendar": {
       "inputs": {
         "dank-qml-common": [
-          "deduplicate-dank-qml-common"
+          "deduplicate-dux-qml-common"
         ],
         "dux-qt-runtime": [
           "deduplicate-dux-qt-runtime"
@@ -116,7 +116,7 @@
     "dux-shell": {
       "inputs": {
         "dank-qml-common": [
-          "deduplicate-dank-qml-common"
+          "deduplicate-dux-qml-common"
         ],
         "dux-qt-runtime": [
           "deduplicate-dux-qt-runtime"
@@ -314,7 +314,7 @@
     },
     "root": {
       "inputs": {
-        "deduplicate-dank-qml-common": "deduplicate-dank-qml-common",
+        "deduplicate-dux-qml-common": "deduplicate-dux-qml-common",
         "deduplicate-dux-qt-runtime": "deduplicate-dux-qt-runtime",
         "dev-flake-parts": "dev-flake-parts",
         "dev-nixpkgs": "dev-nixpkgs",
