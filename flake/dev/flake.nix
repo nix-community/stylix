@@ -120,6 +120,16 @@
   #
   #       [1]: https://github.com/NixOS/nix/blob/d4f67fd46dfe2bc950bdfa14273f87b8a4c32e47/doc/manual/source/release-notes/rl-2.26.md?plain=1#L3-L11
   inputs = {
+    deduplicate-dux-qml-common = {
+      url = "github:duxlabs-dev/dux-qml-common";
+      flake = false;
+    };
+
+    deduplicate-dux-qt-runtime = {
+      url = "github:duxlabs-dev/dux-qt-runtime";
+      inputs.nixpkgs.follows = "dev-nixpkgs";
+    };
+
     dev-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     dev-flake-parts = {
@@ -134,7 +144,8 @@
       url = "github:duxlabs-dev/dux-calendar";
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
-        dux-qt-runtime.inputs.nixpkgs.follows = "dev-nixpkgs";
+        dank-qml-common.follows = "deduplicate-dux-qml-common";
+        dux-qt-runtime.follows = "deduplicate-dux-qt-runtime";
       };
     };
 
@@ -143,7 +154,8 @@
       inputs = {
         nixpkgs.follows = "dev-nixpkgs";
         flake-compat.follows = "flake-compat";
-        dux-qt-runtime.inputs.nixpkgs.follows = "dev-nixpkgs";
+        dank-qml-common.follows = "deduplicate-dux-qml-common";
+        dux-qt-runtime.follows = "deduplicate-dux-qt-runtime";
       };
     };
 
