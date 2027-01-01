@@ -21,35 +21,63 @@ mkTarget {
       programs.nvf.settings.vim = {
         theme = {
           enable = true;
-          name = cfg.plugin;
-          base16-colors = {
-            inherit (colors.withHashtag)
-              base00
-              base01
-              base02
-              base03
-              base04
-              base05
-              base06
-              base07
-              base08
-              base09
-              base0A
-              base0B
-              base0C
-              base0D
-              base0E
-              base0F
-              ;
-          };
+          default = cfg.plugin;
+          themes.${cfg.plugin} =
+            let
+              base16-colors = {
+                inherit (colors.withHashtag)
+                  base00
+                  base01
+                  base02
+                  base03
+                  base04
+                  base05
+                  base06
+                  base07
+                  base08
+                  base09
+                  base0A
+                  base0B
+                  base0C
+                  base0D
+                  base0E
+                  base0F
+                  ;
+              };
+            in
+            {
+              enable = true;
+              setupOpts = base16-colors;
+            };
         };
         statusline = lib.mkIf (cfg.plugin == "base16") {
           lualine.setupOpts.options.theme = "base16";
         };
       };
     })
-    ({ cfg }: {
-      programs.nvf.settings.vim.theme.transparent = cfg.transparentBackground;
+    ({ cfg, inputs }: {
+      programs.nvf.settings.vim.luaConfigRC.transparent =
+        lib.mkIf cfg.transparentBackground
+          (
+            inputs.nvf.lib.nvim.dag.entryAfter [ "theme" ] ''
+              local groups = {
+                "Normal",
+                "NormalNC",
+                "NormalFloat",
+                "FloatBorder",
+                "SignColumn",
+                "EndOfBuffer",
+                "MsgArea",
+                "StatusLine",
+                "StatusLineNC",
+                "TabLineFill",
+              }
+
+              for _, group in ipairs(groups) do
+                vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
+              end
+            ''
+          );
     })
   ];
 }
