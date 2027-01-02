@@ -37,6 +37,12 @@
     github = "cswimr";
     githubId = 102361830;
   };
+  divyam234 = {
+    email = "47589864+divyam234@users.noreply.github.com";
+    name = "Divyam";
+    github = "divyam234";
+    githubId = 47589864;
+  };
   erina = {
     email = "erinayip@outlook.com";
     name = "erina";
