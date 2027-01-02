@@ -1,0 +1,48 @@
+---
+name: Upstream eval
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  upstream-eval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: github.event_name != 'schedule' || github.repository_owner == 'nix-community'  # yamllint disable-line rule:line-length
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Update nixpkgs and Home Manager
+        run: |
+          nix flake update nixpkgs
+
+          # Keep the dev partition on the same nixpkgs revision.
+          rev="$(jq -er '.nodes[.nodes[.root].inputs.nixpkgs].locked.rev' \
+            flake.lock)"
+          nix flake update --flake ./flake/dev home-manager \
+            --override-input dev-nixpkgs "github:NixOS/nixpkgs/$rev" \
+            --output-lock-file "$PWD/flake/dev/flake.lock"
+
+      - name: Evaluate Stylix on NixOS with Home Manager
+        run: |
+          nix eval \
+            --option allow-import-from-derivation false \
+            --raw '.#checks.x86_64-linux.upstream-eval.drvPath'
