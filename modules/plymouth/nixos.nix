@@ -42,9 +42,9 @@ mkTarget {
         mkdir -p $themeDir
 
         ${lib.getExe' pkgs.imagemagick "magick"} \
-          ${cfg.logo} \
           -background transparent \
           -bordercolor transparent \
+          ${cfg.logo} \
           ${
             # A transparent border ensures the image is not clipped when rotated
             lib.optionalString cfg.logoAnimated "-border 42%"
