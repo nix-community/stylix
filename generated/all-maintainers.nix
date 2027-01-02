@@ -138,6 +138,12 @@
     githubId = 173855353;
     name = "dastarruer";
   };
+  divyam234 = {
+    email = "47589864+divyam234@users.noreply.github.com";
+    github = "divyam234";
+    githubId = 47589864;
+    name = "Divyam";
+  };
   einetuer = {
     email = "bej86nug@hhu.de";
     github = "einetuer";
