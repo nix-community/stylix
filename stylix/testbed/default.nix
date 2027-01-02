@@ -57,6 +57,10 @@ let
 
               nvf = inputs.nvf.nixosModules.default;
 
+              strata.environment.systemPackages = [
+                inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
+              ];
+
               zen-browser.home-manager.sharedModules = [
                 inputs.zen-browser.homeModules.default
               ];

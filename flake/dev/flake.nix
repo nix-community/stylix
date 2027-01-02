@@ -198,6 +198,11 @@
       };
     };
 
+    strata = {
+      url = "github:lgse/strata";
+      inputs.nixpkgs.follows = "dev-nixpkgs";
+    };
+
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "dev-nixpkgs";
